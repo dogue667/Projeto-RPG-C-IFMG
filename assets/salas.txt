@@ -1,0 +1,115 @@
+
+# Salas do jogo. A ordem aqui define a ordem em que elas aparecem.
+# Cada sala se conecta à anterior e à próxima.
+# Os caminhos dos arquivos começam dentro da pasta assets/.
+
+[sala] quarto_azul
+nome   = Quarto azul
+chao   = 700
+painel = cenarios/quarto_azul.png
+
+# Corredor com três partes e alguns móveis pelo caminho.
+[sala] corredor_a
+nome   = Corredor
+chao   = 672
+painel = cenarios/corredor1.png
+painel = cenarios/corredor2.png
+painel = cenarios/corredor3.png
+prop   = objetos/armario.png 1250 0.85
+prop   = objetos/mesa.png    1560 0.75
+prop   = objetos/cadeira.png 1720 0.55
+
+# A estante cai quando o jogador chega perto.
+[sala] corredor_estante
+nome   = Corredor da estante
+chao   = 672
+painel = cenarios/corredor4.png
+painel = cenarios/corredor6.png
+evento = estante
+objeto = cenarios/corredor5.png
+objeto_painel = 0
+gatilho = 420
+
+# A gaveta abre e mostra a chave. Depois disso, a porta pode abrir.
+[sala] gaveta
+nome    = Sala da gaveta
+chao    = 668
+anim    = animacoes/gaveta 4
+popup   = objetos/gaveta_com_chave.png
+evento  = gaveta
+gatilho = 330
+saida_x = 560
+
+[sala] quarto
+nome   = Quarto
+chao   = 690
+painel = cenarios/quarto_entrada.png
+
+# Cenas das memórias.
+[sala] memoria1
+nome   = Memória 1
+chao   = 690
+efeito = memoria
+painel = cenarios/memoria1.png
+
+[sala] memoria2
+nome    = Memória 2 - pai entrega o carrinho
+chao    = 690
+efeito  = memoria
+painel  = cenarios/memoria2_pai_entrega_carrinho.png
+evento  = carrinho
+objeto  = objetos/carrinho.png
+escala  = 0.38
+gatilho = 380
+x_final = 760
+
+[sala] memoria3_sozinha
+nome   = Memória 3 - brincando sozinha
+chao   = 690
+efeito = memoria
+painel = cenarios/memoria3_brincando_sozinha.png
+
+[sala] memoria3_comoda
+nome   = Memória 3 - cômoda
+chao   = 690
+efeito = memoria
+painel = cenarios/memoria3_comoda.png
+
+[sala] memoria4
+nome   = Memória 4 - pais brigando
+chao   = 690
+efeito = memoria
+painel = cenarios/memoria4_pais_brigando.png
+
+# Escola, dividida em três partes. A saída fica na última tela.
+[sala] escola
+nome    = Escola
+chao    = 690
+painel  = cenarios/escola1.png
+painel  = cenarios/escola2.png
+painel  = cenarios/escola3.png
+saida_x = 2298
+
+# As correntes da porta cinza caem quando o jogador se aproxima.
+[sala] portas
+nome    = Mundo das portas
+chao    = 650
+anim    = animacoes/portas 4
+evento  = portas
+gatilho = 470
+
+[sala] ultima_cena
+nome   = Última cena
+chao   = 690
+painel = cenarios/ultima_cena.png
+
+# Os olhos fecham e a tela escurece até aparecer FIM.
+[sala] final
+nome    = Final
+telas   = 2
+chao    = 672
+efeito  = escuro
+evento  = olho_fechando
+anim    = animacoes/olho_fechando 5
+gatilho = 600
+
